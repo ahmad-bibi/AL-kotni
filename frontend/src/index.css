@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Al-Kotni Cotton Design Tokens */
+    --warm-cream: #F5F0E8;
+    --soft-linen: #E8DFD0;
+    --cotton-white: #FAFAF6;
+    --golden-wheat: #D4A853;
+    --burnt-umber: #8B6914;
+    --dark-espresso: #2C1810;
+    --muted-espresso: rgba(44, 24, 16, 0.6);
+    --light-mocha: rgba(44, 24, 16, 0.12);
+    --warm-overlay: rgba(245, 240, 232, 0.88);
+
+    /* shadcn overrides */
+    --background: 40 33% 94%;
+    --foreground: 20 48% 12%;
+    --card: 40 33% 97%;
+    --card-foreground: 20 48% 12%;
+    --popover: 40 33% 97%;
+    --popover-foreground: 20 48% 12%;
+    --primary: 40 60% 58%;
+    --primary-foreground: 40 33% 97%;
+    --secondary: 35 25% 85%;
+    --secondary-foreground: 20 48% 12%;
+    --muted: 35 25% 85%;
+    --muted-foreground: 20 48% 12%;
+    --accent: 40 60% 58%;
+    --accent-foreground: 40 33% 97%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 20 48% 12% / 0.12;
+    --input: 20 48% 12% / 0.12;
+    --ring: 40 60% 58%;
+    --radius: 0.625rem;
+
+    /* Hero grid variables */
+    --grid-width: 105%;
+    --grid-columns: 4;
+    --grid-inner-scale: 0;
+    --grid-rotation: 0;
+    --grid-gap: 2vw;
+    --grid-item-ratio: 1.5;
+    --perspective: 800px;
+    --bg-hue: 0;
+
+    /* Photo cube variables */
+    --rX: -15;
+    --rY: 20;
+    --diffX: 0;
+    --diffY: 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--warm-cream);
+    color: var(--dark-espresso);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 168, 83, 0.4);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 168, 83, 0.7);
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(212, 168, 83, 0.3);
+    color: var(--dark-espresso);
+  }
+    h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer components {
+  .font-heading {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-body {
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'DM Mono', monospace;
+  }
+
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--golden-wheat);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--golden-wheat);
+  }
+
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    background: var(--golden-wheat);
+    color: var(--cotton-white);
+    border: none;
+    border-radius: 999px;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: all 200ms ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(212, 168, 83, 0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--burnt-umber);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 105, 20, 0.35);
+  }
+
+  .btn-secondary {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    background: transparent;
+    color: var(--dark-espresso);
+    border: 1px solid var(--light-mocha);
+    border-radius: 999px;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: all 200ms ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(212, 168, 83, 0.08);
+    border-color: var(--golden-wheat);
+  }
+
+  .glass-card {
+    background: var(--warm-overlay);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 168, 83, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(44, 24, 16, 0.04);
+    transition: all 300ms ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(212, 168, 83, 0.2);
+    box-shadow: 0 12px 40px rgba(44, 24, 16, 0.08);
+  }
+
+  .card-shadow {
+    box-shadow: 0 4px 24px rgba(44, 24, 16, 0.06);
+  }
+
+  .card-shadow-hover {
+    box-shadow: 0 12px 40px rgba(44, 24, 16, 0.12);
+  }
+
+    /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F5F0E8;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D4A853;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C49A48;
+  }
+
+  /* Glassmorphism utility */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(232, 223, 208, 0.5);
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .text-dark {
+    color: var(--dark-espresso);
+  }
+
+  .text-muted-custom {
+    color: var(--muted-espresso);
+  }
+
+  .text-golden {
+    color: var(--golden-wheat);
+  }
+
+  .bg-warm-cream {
+    background-color: var(--warm-cream);
+  }
+
+  .bg-soft-linen {
+    background-color: var(--soft-linen);
+  }
+
+  .bg-cotton-white {
+    background-color: var(--cotton-white);
+  }
+
+    .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+}
+
+
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(10px);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 2s infinite;
+}
