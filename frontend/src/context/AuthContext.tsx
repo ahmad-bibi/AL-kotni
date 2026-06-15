@@ -1,6 +1,7 @@
+// context/AuthContext.tsx
 import { createContext, useState, useEffect, useContext, ReactNode, useCallback } from "react";
 import { authApi } from "../api/auth";
-import type { User } from "../types";
+import type { User } from "../types";  
 
 interface AuthContextType {
   user: User | null;
@@ -30,7 +31,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const isAuthenticated = !!token && !!user;
 
-  // ✅ جلب المستخدم مرة واحدة فقط عند التحميل
+  //  جلب المستخدم مرة واحدة فقط عند التحميل
   useEffect(() => {
     let cancelled = false;
 
@@ -81,7 +82,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         localStorage.setItem("token", response.data.token);
         setUser(response.data.user);
         setToken(response.data.token);
-        // ✅ لا حاجة لـ return - finally سيتولى setIsLoading
+        //  لا حاجة لـ return - finally سيتولى setIsLoading
       } else {
         setError(response.message || "فشل تسجيل الدخول");
         throw new Error(response.message);

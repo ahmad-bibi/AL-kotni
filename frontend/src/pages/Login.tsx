@@ -1,4 +1,4 @@
-import React, { useState  , useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import { Eye, EyeOff, Mail, Lock, ArrowRight } from 'lucide-react';
@@ -15,11 +15,11 @@ export default function Login() {
 
   const from = (location.state as { from?: string })?.from || '/';
 
-useEffect(() => {
-  if (isAuthenticated && !isLoading) {
-    navigate(from, { replace: true }); // هنا توجيه
-  }
-}, [isAuthenticated, isLoading, navigate, from]);
+  useEffect(() => {
+    if (isAuthenticated && !isLoading) {
+      navigate(from, { replace: true }); // هنا توجيه
+    }
+  }, [isAuthenticated, isLoading, navigate, from]);
 
 
   const validate = (): boolean => {

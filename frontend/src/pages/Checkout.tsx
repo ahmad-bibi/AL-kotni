@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router";
+import { useNavigate, Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useProtectedRoute } from "../hooks/useProtectedRoute";
 import { checkoutApi } from "../api/checkout";
@@ -110,13 +110,13 @@ export default function Checkout() {
           <ArrowLeft className="w-4 h-4" /> Back to Cart
         </button>
 
-<div className="flex items-center gap-2 text-sm text-[#8B7355] mb-4">
-  <Link to="/">Home</Link>
-  <span>/</span>
-  <Link to="/cart">Cart</Link>
-  <span>/</span>
-  <span className="text-[#2C1810]">Checkout</span>
-</div>
+        <div className="flex items-center gap-2 text-sm text-[#8B7355] mb-4">
+          <Link to="/">Home</Link>
+          <span>/</span>
+          <Link to="/cart">Cart</Link>
+          <span>/</span>
+          <span className="text-[#2C1810]">Checkout</span>
+        </div>
         {/* Error */}
         {orderError && (
           <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 flex items-center gap-2">

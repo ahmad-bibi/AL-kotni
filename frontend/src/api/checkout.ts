@@ -1,12 +1,5 @@
 import api from "./axios";
-
-export interface CheckoutResponse {
-  success: boolean;
-  message: string;
-  data: {
-    order_id: number;
-  };
-}
+import type { CheckoutResponse } from "../types";
 
 export const checkoutApi = {
   createOrder: async () => {
