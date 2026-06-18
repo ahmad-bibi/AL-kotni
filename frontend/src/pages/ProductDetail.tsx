@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-import { productApi, Product, ProductVariant } from "../api/products";
+import { productApi} from "../api/products";
+import { Product ,ProductVariant} from "../types";
+
 import RelatedProducts from "../components/product/RelatedProducts";
 import {
   ShoppingBag,
@@ -145,6 +147,8 @@ export default function ProductDetail() {
   }
 
   const stock = selectedVariant ? (selectedVariant.stock || 0) : 0;
+  const PLACEHOLDER_IMAGE = '/images/AL-kotni.png';
+  const imageSrc = product.image_url || product.image_path || PLACEHOLDER_IMAGE;
 
   return (
     <div className="min-h-screen bg-[#F9F7F4] pt-28">
@@ -170,9 +174,9 @@ export default function ProductDetail() {
           {/* Image Section - same as before */}
           <div className="space-y-4">
             <div className="aspect-square rounded-2xl overflow-hidden bg-white border border-[#E8DFD0] shadow-sm">
-              {product.image_url ? (
+              {imageSrc ? (
                 <img
-                  src={product.image_url}
+                  src={imageSrc}
                   alt={product.name}
                   className="w-full h-full object-cover"
                   onError={(e) => {

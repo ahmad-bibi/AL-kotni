@@ -1,6 +1,6 @@
 // components/RelatedProducts.tsx
 import { Link } from "react-router-dom";
-import { Product } from "../../api/products";
+import { Product } from "../../types";
 import { ShoppingBag, ChevronRight } from "lucide-react";
 import ProductCard from "./ProductCard";  // إعادة استخدام ProductCard
 

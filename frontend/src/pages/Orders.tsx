@@ -18,7 +18,6 @@ import {
   RefreshCw,
   Truck,
   CreditCard,
-  MapPin,
   Circle,
   TrendingUp,
 } from "lucide-react";

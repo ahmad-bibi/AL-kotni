@@ -1,7 +1,8 @@
 // components/ProductCard.tsx
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Product } from "../../api/products";
+import { useNavigate } from "react-router-dom";
+import { Product } from "../../types";
+
 import { Eye, ShoppingBag } from "lucide-react";
 
 interface ProductCardProps {

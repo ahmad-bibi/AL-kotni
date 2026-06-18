@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useProtectedRoute } from "../hooks/useProtectedRoute";
 import { orderApi } from "../api/orders";
 import {
@@ -35,7 +35,6 @@ const getStatusConfig = (status: string) => {
 export default function OrderDetail() {
   useProtectedRoute("/login");
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
 
   const [order, setOrder] = useState<any>(null);
   const [items, setItems] = useState<any[]>([]);

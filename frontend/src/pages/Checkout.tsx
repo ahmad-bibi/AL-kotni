@@ -18,6 +18,7 @@ export default function Checkout() {
   const navigate = useNavigate();
   const { items, totalItems, totalPrice, clearCart } = useCart();
 
+
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [orderError, setOrderError] = useState<string | null>(null);
   const [orderSuccess, setOrderSuccess] = useState(false);

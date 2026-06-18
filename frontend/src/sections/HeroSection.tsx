@@ -1,4 +1,3 @@
-// src/sections/HeroSection.tsx (backgroundImage بدون شفافية)
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
@@ -23,8 +22,7 @@ export default function HeroSection() {
         backgroundColor: 'transparent', // تأكد من عدم وجود لون خلفية
       }}
     >
-      {/* لا تضع أي div إضافية هنا */}
-
+      {}
       <div
         ref={textRef}
         className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4"
@@ -37,7 +35,7 @@ export default function HeroSection() {
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <a
-            href="#collection"
+            href="/products"
             className="px-8 py-3 rounded-full font-semibold transition-all duration-300 shadow-lg bg-[#2C1810] text-white hover:bg-[#3D2418]"
           >
             Explore Collection

@@ -1,4 +1,5 @@
-import { useState } from "react";
+// components/product/ProductFilters.tsx
+import { useState, useEffect, useRef } from "react";
 import { Search, X, SlidersHorizontal, Check, Filter } from "lucide-react";
 
 const CATEGORIES = [
@@ -41,15 +42,92 @@ interface ProductFiltersProps {
   filters: ProductFiltersType;
   setFilters: (fn: (prev: ProductFiltersType) => ProductFiltersType) => void;
   onSearch: (query: string) => void;
+  searchValue?: string;
 }
 
 export default function ProductFilters({
   filters,
   setFilters,
   onSearch,
+  searchValue = "",
 }: ProductFiltersProps) {
-  const [searchValue, setSearchValue] = useState(filters.search || "");
+  // ✅ استخدام state محلي للبحث (هذا هو الحل)
+  const [localSearch, setLocalSearch] = useState(searchValue);
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
+  
+  // ✅ ref لتتبع ما إذا كان المستخدم يكتب
+  const isTypingRef = useRef(false);
+  const searchTimeoutRef = useRef<number | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // ✅ مزامنة localSearch مع searchValue من الخارج (عند مسح البحث من الخارج)
+  useEffect(() => {
+    if (!isTypingRef.current) {
+      setLocalSearch(searchValue);
+    }
+  }, [searchValue]);
+
+  // ✅ استعادة التركيز عند إعادة التصيير
+  useEffect(() => {
+    if (inputRef.current && isTypingRef.current) {
+      inputRef.current.focus();
+    }
+  });
+
+  // ✅ معالجة تغيير النص - التحديث فوري محلياً
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    
+    // ✅ تحديث القيمة محلياً فوراً
+    setLocalSearch(value);
+    isTypingRef.current = true;
+
+    // ✅ إلغاء الـ timeout السابق
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
+    }
+
+    // ✅ تأخير البحث الفعلي حتى يتوقف المستخدم عن الكتابة
+    searchTimeoutRef.current = setTimeout(() => {
+      isTypingRef.current = false;
+      onSearch(value);
+    }, 1000);
+  };
+
+  // ✅ البحث عند الضغط على Enter
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
+    }
+    isTypingRef.current = false;
+    onSearch(localSearch);
+    if (window.innerWidth < 1024) {
+      setIsMobileFiltersOpen(false);
+    }
+  };
+
+  // ✅ البحث عند الضغط على زر البحث
+  const handleSearchClick = () => {
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
+    }
+    isTypingRef.current = false;
+    onSearch(localSearch);
+    if (window.innerWidth < 1024) {
+      setIsMobileFiltersOpen(false);
+    }
+  };
+
+  // ✅ مسح البحث
+  const clearSearch = () => {
+    setLocalSearch("");
+    isTypingRef.current = false;
+    onSearch("");
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
 
   const activeFiltersCount = [
     filters.category_id,
@@ -57,23 +135,8 @@ export default function ProductFilters({
     filters.size_id,
   ].filter(Boolean).length;
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSearch(searchValue);
-    // Close mobile filters after search on mobile
-    if (window.innerWidth < 1024) {
-      setIsMobileFiltersOpen(false);
-    }
-  };
-
-  const clearSearch = () => {
-    setSearchValue("");
-    onSearch("");
-  };
-
   const applyFilter = (updates: Partial<ProductFiltersType>) => {
     setFilters((prev) => ({ ...prev, ...updates, page: 1 }));
-    // Close mobile filters after applying filter on mobile
     if (window.innerWidth < 1024) {
       setIsMobileFiltersOpen(false);
     }
@@ -84,10 +147,14 @@ export default function ProductFilters({
       page: 1,
       limit: 12,
     }));
-    setSearchValue("");
+    setLocalSearch("");
+    isTypingRef.current = false;
     onSearch("");
     if (window.innerWidth < 1024) {
       setIsMobileFiltersOpen(false);
+    }
+    if (inputRef.current) {
+      inputRef.current.focus();
     }
   };
 
@@ -95,17 +162,18 @@ export default function ProductFilters({
   const DesktopFilters = () => (
     <div className="hidden lg:flex lg:items-center lg:justify-between gap-6">
       {/* Search Bar */}
-      <div className="lg:w-80">
-        <form onSubmit={handleSearchSubmit} className="relative">
+      <div className="lg:w-80 flex gap-2">
+        <form onSubmit={handleSearchSubmit} className="flex-1 relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8B7355]" />
           <input
+            ref={inputRef}
             type="text"
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
+            value={localSearch}
+            onChange={handleSearchChange}
             placeholder="Search products..."
             className="w-full pl-11 pr-10 py-2.5 bg-white border border-[#E8DFD0] rounded-2xl text-[#2C1810] placeholder-[#8B7355]/50 focus:outline-none focus:ring-4 focus:ring-[#D4A853]/15 focus:border-[#D4A853] transition-all text-sm"
           />
-          {searchValue && (
+          {localSearch && (
             <button
               type="button"
               onClick={clearSearch}
@@ -115,6 +183,13 @@ export default function ProductFilters({
             </button>
           )}
         </form>
+        <button
+          type="button"
+          onClick={handleSearchClick}
+          className="px-4 py-2.5 bg-[#2C1810] text-white rounded-2xl hover:bg-[#D4A853] transition-all text-sm font-medium whitespace-nowrap"
+        >
+          Search
+        </button>
       </div>
 
       {/* Categories */}
@@ -206,7 +281,6 @@ export default function ProductFilters({
   // Mobile Filters Modal
   const MobileFiltersModal = () => (
     <>
-      {/* Backdrop */}
       {isMobileFiltersOpen && (
         <div 
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
@@ -214,11 +288,9 @@ export default function ProductFilters({
         />
       )}
 
-      {/* Filters Panel */}
       <div className={`fixed inset-y-0 right-0 w-full max-w-sm bg-white shadow-2xl z-50 transform transition-transform duration-300 lg:hidden ${
         isMobileFiltersOpen ? "translate-x-0" : "translate-x-full"
       }`}>
-        {/* Header */}
         <div className="sticky top-0 bg-white border-b border-[#E8DFD0] p-4 flex items-center justify-between">
           <div>
             <h3 className="font-serif text-xl text-[#2C1810]">Filters</h3>
@@ -236,30 +308,38 @@ export default function ProductFilters({
           </button>
         </div>
 
-        {/* Filters Content */}
         <div className="overflow-y-auto h-[calc(100vh-73px)] p-4 space-y-6">
           {/* Search */}
           <div>
             <label className="block text-sm font-medium text-[#2C1810] mb-2">Search</label>
-            <form onSubmit={handleSearchSubmit} className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8B7355]" />
-              <input
-                type="text"
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-                placeholder="Search products..."
-                className="w-full pl-9 pr-8 py-2.5 bg-[#F5F0E8] border border-[#E8DFD0] rounded-xl text-[#2C1810] placeholder-[#8B7355]/50 focus:outline-none focus:ring-2 focus:ring-[#D4A853] text-sm"
-              />
-              {searchValue && (
-                <button
-                  type="button"
-                  onClick={clearSearch}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1"
-                >
-                  <X className="w-4 h-4 text-[#8B7355]" />
-                </button>
-              )}
-            </form>
+            <div className="flex gap-2">
+              <form onSubmit={handleSearchSubmit} className="flex-1 relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8B7355]" />
+                <input
+                  type="text"
+                  value={localSearch}
+                  onChange={handleSearchChange}
+                  placeholder="Search products..."
+                  className="w-full pl-9 pr-8 py-2.5 bg-[#F5F0E8] border border-[#E8DFD0] rounded-xl text-[#2C1810] placeholder-[#8B7355]/50 focus:outline-none focus:ring-2 focus:ring-[#D4A853] text-sm"
+                />
+                {localSearch && (
+                  <button
+                    type="button"
+                    onClick={clearSearch}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1"
+                  >
+                    <X className="w-4 h-4 text-[#8B7355]" />
+                  </button>
+                )}
+              </form>
+              <button
+                type="button"
+                onClick={handleSearchClick}
+                className="px-4 py-2.5 bg-[#2C1810] text-white rounded-xl hover:bg-[#D4A853] transition-all text-sm font-medium"
+              >
+                <Search className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           {/* Categories */}
@@ -337,7 +417,6 @@ export default function ProductFilters({
             </div>
           </div>
 
-          {/* Actions */}
           <div className="pt-4 border-t border-[#E8DFD0] space-y-3">
             {activeFiltersCount > 0 && (
               <button
@@ -361,7 +440,6 @@ export default function ProductFilters({
 
   return (
     <>
-      {/* Mobile Filter Button */}
       <div className="lg:hidden mb-4">
         <button
           onClick={() => setIsMobileFiltersOpen(true)}
@@ -379,10 +457,7 @@ export default function ProductFilters({
         </button>
       </div>
 
-      {/* Desktop Filters */}
       <DesktopFilters />
-
-      {/* Mobile Filters Modal */}
       <MobileFiltersModal />
     </>
   );

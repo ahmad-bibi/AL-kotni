@@ -1,56 +1,10 @@
 import api from "./axios";
-import type {  
-  ProductsResponse, 
+import type { 
+  ProductsResponse,
+   ProductFilters,
+   ProductDetailResponse
 } from "../types"; 
 
-
-interface ProductDetailResponse {
-  success: boolean;
-  data: {
-    product: Product;
-    variants: ProductVariant[];
-  };
-}
-
-export interface Product {
-  id: number;
-  name: string;
-  price: number;
-  image_path: string;
-  image_url: string;
-  description: string;
-  is_active: boolean;
-  sku: string | null;
-  category: {
-    id: number;
-    name: string;
-  };
-}
-
-export interface ProductVariant {
-  id: number;
-  product_id: number;
-  color: {
-    hex: string;
-    id: number;
-    name: string;
-  };
-  size: {
-    id: number;
-    name: string;
-    group: string;
-  };
-  stock: number;
-}
-
-export interface ProductFilters {
-  page?: number;
-  limit?: number;
-  search?: string;
-  category_id?: number;
-  color_id?: number;
-  size_id?: number;
-}
 
 export const productApi = {
   getProducts: async (filters: ProductFilters = {}) => {

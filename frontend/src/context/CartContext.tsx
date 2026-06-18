@@ -6,7 +6,8 @@ import { createContext, useContext, useState, useCallback, useEffect, ReactNode 
 import { cartApi } from '../api/cart';
 import { useAuth } from './AuthContext';
 
-interface CartItem {
+// ✅ تعريف CartItem مطابق للـ API
+export interface CartItem {
   id: number;
   quantity: number;
   subtotal: number;
@@ -15,10 +16,14 @@ interface CartItem {
     name: string;
     price: number;
     image_path: string;
+    // ✅ image_url اختياري (قد يأتي من API أو نضيفه يدوياً)
+    image_url?: string;
   };
   color: {
     id: number;
     name: string;
+    // ✅ hex اختياري (قد يأتي من API أو نضيفه يدوياً)
+    hex?: string;
   };
   size: {
     id: number;
@@ -27,6 +32,7 @@ interface CartItem {
   stock_quantity: number;
 }
 
+// ✅ واجهة الـ Context
 interface CartContextType {
   items: CartItem[];
   totalItems: number;
@@ -41,6 +47,53 @@ interface CartContextType {
 }
 
 export const CartContext = createContext<CartContextType | undefined>(undefined);
+
+// ✅ دالة مساعدة لإضافة image_url و hex
+const enhanceCartItem = (item: any): CartItem => {
+  // خريطة الألوان الافتراضية
+  const colorHexMap: Record<string, string> = {
+    'White': '#FFFFFF',
+    'Black': '#000000',
+    'Red': '#FF0000',
+    'Blue': '#0000FF',
+    'Green': '#00FF00',
+    'Yellow': '#FFFF00',
+    'Purple': '#800080',
+    'Orange': '#FFA500',
+    'Pink': '#FFC0CB',
+    'Brown': '#A52A2A',
+    'Gray': '#808080',
+    'Cream': '#FFFDD0',
+    'Navy': '#000080',
+    'Beige': '#F5F5DC',
+    'Gold': '#FFD700',
+    'Silver': '#C0C0C0',
+    'Coral': '#FF7F50',
+    'Ivory': '#FFFFF0',
+    'Lavender': '#E6E6FA',
+    'Mint': '#98FF98',
+    'Peach': '#FFDAB9',
+    'Turquoise': '#40E0D0',
+  };
+
+  // ✅ إضافة image_url إذا لم يكن موجوداً
+  const product = {
+    ...item.product,
+    image_url: item.product.image_url || item.product.image_path || '',
+  };
+
+  // ✅ إضافة hex إذا لم يكن موجوداً
+  const color = {
+    ...item.color,
+    hex: item.color.hex || colorHexMap[item.color.name] || '#CCCCCC',
+  };
+
+  return {
+    ...item,
+    product,
+    color,
+  };
+};
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -61,13 +114,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     try {
       const response = await cartApi.getCart();
-      if (response.success) {
-        setItems(response.data?.items || []);
-        setTotalItems(response.data?.total_items || 0);
-        setTotalPrice(response.data?.total_price || 0);
+      if (response.success && response.data) {
+        // ✅ تحسين البيانات قبل التخزين
+        const enhancedItems = (response.data.items || []).map(enhanceCartItem);
+        
+        setItems(enhancedItems);
+        setTotalItems(response.data.total_items || 0);
+        setTotalPrice(response.data.total_price || 0);
       }
-    } catch {
-      // Silently ignore
+    } catch (err) {
+      // Silent ignore
+      console.error('Failed to refresh cart:', err);
     }
   }, [token]);
 
