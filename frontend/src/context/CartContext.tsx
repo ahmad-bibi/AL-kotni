@@ -6,7 +6,7 @@ import { createContext, useContext, useState, useCallback, useEffect, ReactNode 
 import { cartApi } from '../api/cart';
 import { useAuth } from './AuthContext';
 
-// ✅ تعريف CartItem مطابق للـ API
+//  تعريف CartItem مطابق للـ API
 export interface CartItem {
   id: number;
   quantity: number;
@@ -16,13 +16,13 @@ export interface CartItem {
     name: string;
     price: number;
     image_path: string;
-    // ✅ image_url اختياري (قد يأتي من API أو نضيفه يدوياً)
+    //  image_url اختياري (قد يأتي من API أو نضيفه يدوياً)
     image_url?: string;
   };
   color: {
     id: number;
     name: string;
-    // ✅ hex اختياري (قد يأتي من API أو نضيفه يدوياً)
+    //  hex اختياري (قد يأتي من API أو نضيفه يدوياً)
     hex?: string;
   };
   size: {
@@ -32,7 +32,7 @@ export interface CartItem {
   stock_quantity: number;
 }
 
-// ✅ واجهة الـ Context
+//  واجهة الـ Context
 interface CartContextType {
   items: CartItem[];
   totalItems: number;
@@ -48,7 +48,7 @@ interface CartContextType {
 
 export const CartContext = createContext<CartContextType | undefined>(undefined);
 
-// ✅ دالة مساعدة لإضافة image_url و hex
+//  دالة مساعدة لإضافة image_url و hex
 const enhanceCartItem = (item: any): CartItem => {
   // خريطة الألوان الافتراضية
   const colorHexMap: Record<string, string> = {
@@ -76,13 +76,13 @@ const enhanceCartItem = (item: any): CartItem => {
     'Turquoise': '#40E0D0',
   };
 
-  // ✅ إضافة image_url إذا لم يكن موجوداً
+  //  إضافة image_url إذا لم يكن موجوداً
   const product = {
     ...item.product,
     image_url: item.product.image_url || item.product.image_path || '',
   };
 
-  // ✅ إضافة hex إذا لم يكن موجوداً
+  //  إضافة hex إذا لم يكن موجوداً
   const color = {
     ...item.color,
     hex: item.color.hex || colorHexMap[item.color.name] || '#CCCCCC',
@@ -115,7 +115,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const response = await cartApi.getCart();
       if (response.success && response.data) {
-        // ✅ تحسين البيانات قبل التخزين
+        //  تحسين البيانات قبل التخزين
         const enhancedItems = (response.data.items || []).map(enhanceCartItem);
         
         setItems(enhancedItems);

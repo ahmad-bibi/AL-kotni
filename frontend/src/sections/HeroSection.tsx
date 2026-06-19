@@ -19,7 +19,8 @@ export default function HeroSection() {
       className="relative h-screen w-full bg-cover bg-center bg-no-repeat"
       style={{ 
         backgroundImage: "url('/assets/hero-img-1.jpg')",
-        backgroundColor: 'transparent', // تأكد من عدم وجود لون خلفية
+        backgroundColor: 'transparent', 
+        
       }}
     >
       {}

@@ -19,18 +19,18 @@ export default function Products() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   
-  // ✅ استخدام نفس نوع ProductFiltersType
+  //  استخدام نفس نوع ProductFiltersType
   const [filters, setFilters] = useState<ProductFiltersType>({
     page: 1,
     limit: 12,
   });
   
-  // ✅ حالة منفصلة للبحث
+  //  حالة منفصلة للبحث
   const [searchQuery, setSearchQuery] = useState("");
   const searchTimeoutRef = useRef<number | null>(null);
   const isFirstRender = useRef(true);
 
-  // ✅ دالة جلب المنتجات
+  //  دالة جلب المنتجات
   const fetchProducts = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -51,7 +51,7 @@ export default function Products() {
     }
   }, [filters, searchQuery]);
 
-  // ✅ جلب المنتجات عند تغيير الفلاتر (باستثناء البحث)
+  //  جلب المنتجات عند تغيير الفلاتر (باستثناء البحث)
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
@@ -61,7 +61,7 @@ export default function Products() {
     fetchProducts();
   }, [filters.page, filters.category_id, filters.color_id, filters.size_id]);
 
-  // ✅ جلب المنتجات عند تغيير البحث مع Debounce
+  //  جلب المنتجات عند تغيير البحث مع Debounce
   useEffect(() => {
     if (searchTimeoutRef.current) {
       clearTimeout(searchTimeoutRef.current);
@@ -83,17 +83,17 @@ export default function Products() {
     };
   }, [searchQuery]);
 
-  // ✅ معالج البحث
+  //  معالج البحث
   const handleSearch = (query: string) => {
     setSearchQuery(query);
   };
 
-  // ✅ تطبيق الفلاتر
+  //  تطبيق الفلاتر
   const handleSetFilters = (fn: (prev: ProductFiltersType) => ProductFiltersType) => {
     setFilters(fn);
   };
 
-  // ✅ مسح فلتر معين
+  //  مسح فلتر معين
   const clearFilter = (filterType: string) => {
     if (filterType === "search") {
       setSearchQuery("");
@@ -106,7 +106,7 @@ export default function Products() {
     }));
   };
 
-  // ✅ مسح جميع الفلاتر
+  //  مسح جميع الفلاتر
   const clearAllFilters = () => {
     setFilters({
       page: 1,
@@ -115,7 +115,7 @@ export default function Products() {
     setSearchQuery("");
   };
 
-  // ✅ الحصول على الفلاتر النشطة
+  //  الحصول على الفلاتر النشطة
   const getActiveFilters = () => {
     const active: { type: string; label: string }[] = [];
     if (filters.category_id) active.push({ type: "category_id", label: "Category" });
@@ -125,7 +125,7 @@ export default function Products() {
     return active;
   };
 
-  // ✅ تحميل أولي
+  //  تحميل أولي
   useEffect(() => {
     fetchProducts();
   }, []);
@@ -150,7 +150,7 @@ export default function Products() {
         <div className="sticky top-20 z-30 bg-[#F9F7F4] pt-4 pb-6 border-b border-[#E8DFD0]/50">
           <ProductFilters
             filters={filters}
-            setFilters={handleSetFilters}  // ✅ استخدام الدالة الصحيحة
+            setFilters={handleSetFilters}  //  استخدام الدالة الصحيحة
             onSearch={handleSearch}
             searchValue={searchQuery}
           />

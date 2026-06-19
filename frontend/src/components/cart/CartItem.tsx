@@ -19,13 +19,13 @@ export default function CartItem({
   onRemove, 
   isLoading = false 
 }: CartItemProps) {
-  // ✅ استخدام image_url أو image_path
+  //  استخدام image_url أو image_path
   const imageSrc = item.product?.image_url || item.product?.image_path || PLACEHOLDER_IMAGE;
   
-  // ✅ استخدام hex أو لون افتراضي
+  //  استخدام hex أو لون افتراضي
   const colorHex = item.color?.hex || '#CCCCCC';
 
-  // ✅ المخزون
+  //  المخزون
   const maxStock = item.stock_quantity || 99;
 
   const handleDecrease = () => {

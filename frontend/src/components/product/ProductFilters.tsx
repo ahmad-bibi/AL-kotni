@@ -51,50 +51,50 @@ export default function ProductFilters({
   onSearch,
   searchValue = "",
 }: ProductFiltersProps) {
-  // ✅ استخدام state محلي للبحث (هذا هو الحل)
+  //  استخدام state محلي للبحث (هذا هو الحل)
   const [localSearch, setLocalSearch] = useState(searchValue);
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
   
-  // ✅ ref لتتبع ما إذا كان المستخدم يكتب
+  //  ref لتتبع ما إذا كان المستخدم يكتب
   const isTypingRef = useRef(false);
   const searchTimeoutRef = useRef<number | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // ✅ مزامنة localSearch مع searchValue من الخارج (عند مسح البحث من الخارج)
+  //  مزامنة localSearch مع searchValue من الخارج (عند مسح البحث من الخارج)
   useEffect(() => {
     if (!isTypingRef.current) {
       setLocalSearch(searchValue);
     }
   }, [searchValue]);
 
-  // ✅ استعادة التركيز عند إعادة التصيير
+  //  استعادة التركيز عند إعادة التصيير
   useEffect(() => {
     if (inputRef.current && isTypingRef.current) {
       inputRef.current.focus();
     }
   });
 
-  // ✅ معالجة تغيير النص - التحديث فوري محلياً
+  //  معالجة تغيير النص - التحديث فوري محلياً
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     
-    // ✅ تحديث القيمة محلياً فوراً
+    //  تحديث القيمة محلياً فوراً
     setLocalSearch(value);
     isTypingRef.current = true;
 
-    // ✅ إلغاء الـ timeout السابق
+    //  إلغاء الـ timeout السابق
     if (searchTimeoutRef.current) {
       clearTimeout(searchTimeoutRef.current);
     }
 
-    // ✅ تأخير البحث الفعلي حتى يتوقف المستخدم عن الكتابة
+    //  تأخير البحث الفعلي حتى يتوقف المستخدم عن الكتابة
     searchTimeoutRef.current = setTimeout(() => {
       isTypingRef.current = false;
       onSearch(value);
     }, 1000);
   };
 
-  // ✅ البحث عند الضغط على Enter
+  //  البحث عند الضغط على Enter
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchTimeoutRef.current) {
@@ -107,7 +107,7 @@ export default function ProductFilters({
     }
   };
 
-  // ✅ البحث عند الضغط على زر البحث
+  //  البحث عند الضغط على زر البحث
   const handleSearchClick = () => {
     if (searchTimeoutRef.current) {
       clearTimeout(searchTimeoutRef.current);
@@ -119,7 +119,7 @@ export default function ProductFilters({
     }
   };
 
-  // ✅ مسح البحث
+  //  مسح البحث
   const clearSearch = () => {
     setLocalSearch("");
     isTypingRef.current = false;

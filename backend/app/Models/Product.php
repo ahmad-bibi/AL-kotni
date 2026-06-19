@@ -12,7 +12,7 @@ class Product extends Model
 
         public readonly int $id,
         public readonly string $name,
-        public readonly int $sku,
+        public readonly string $sku,
         public readonly float $price,
         public readonly string $imagePath,
         public readonly array $category,
@@ -25,7 +25,7 @@ class Product extends Model
         return new self(
             id: (int) $data['id'],
             name: (string) $data['name'],
-            sku: (int) $data['sku'],
+            sku: (string) $data['sku'],
             description: $data['description'] ?? null,
             price: (float) $data['price'],
             imagePath: (string) ($data['image_path'] ?? ''),

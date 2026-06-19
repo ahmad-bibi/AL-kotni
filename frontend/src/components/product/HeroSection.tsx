@@ -8,7 +8,7 @@ interface HeroSectionProps {
 export default function HeroSection({ 
   title, 
   description, 
-  imageUrl = "/images/AL-kotni2.png" 
+  imageUrl = "/assets/store-img.jpg" 
 }: HeroSectionProps) {
   return (
     <div className="relative bg-[#2C1810] rounded-[40px] mx-4 sm:mx-6 lg:mx-8 mt-6 overflow-hidden">

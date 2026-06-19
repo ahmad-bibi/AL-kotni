@@ -147,7 +147,7 @@ export default function ProductCard({ product, variant = 'default', scrollToTop 
           )}
 
           {product.description && (
-            <p className="text-sm text-[#8B7355] line-clamp-2 mb-3">
+            <p className="text-sm text-[#8B7355] line-clamp-2 mb-3 min-h-[3.5rem]">
               {product.description}
             </p>
           )}

@@ -108,9 +108,6 @@ export default function Cart() {
                 <CartItem
                   key={item.id}
                   item={item}
-                  // Type 'CartItem' is not assignable to type '{ id: number; quantity: number; subtotal: number; product: { id: number; name: string; price: number; image_path: string; image_url?: string | undefined; }; color: { id: number; name: string; hex: string; }; size: { ...; }; }'.
-                  // Types of property 'color' are incompatible.
-                  //   Property 'hex' is missing in type '{ id: number; name: string; }' but required in type '{ id: number; name: string; hex: string; }'.
                   onUpdateQuantity={updateQuantity}
                   onRemove={removeItem}
                   isLoading={isLoading}
